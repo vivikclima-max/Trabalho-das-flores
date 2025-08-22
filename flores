@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flores Encantadas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      background: #fafafa;
+      color: #333;
+    }
+    header {
+      background: #ff6fa8;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+    nav {
+      background: #ffb6c1;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #ff1493;
+    }
+    .hero {
+      background: url('https://source.unsplash.com/1200x500/?flowers') no-repeat center center/cover;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 2em;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+    }
+    section {
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .galeria img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    input, textarea, button {
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #ff6fa8;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff1493;
+    }
+    footer {
+      background: #ffb6c1;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌸 Flores Encantadas 🌸</h1>
+    <p>Beleza natural em cada pétala</p>
+  </header>
+
+  <nav>
+    <a href="#galeria">Galeria</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <div class="hero">Bem-vindo ao nosso jardim virtual!</div>
+
+  <section id="galeria">
+    <h2>Galeria de Flores</h2>
+    <div class="galeria">
+      <img src="https://source.unsplash.com/400x300/?rose" alt="Rosa">
+      <img src="https://source.unsplash.com/400x300/?tulip" alt="Tulipa">
+      <img src="https://source.unsplash.com/400x300/?sunflower" alt="Girassol">
+      <img src="https://source.unsplash.com/400x300/?orchid" alt="Orquídea">
+      <img src="https://source.unsplash.com/400x300/?daisy" alt="Margarida">
+      <img src="https://source.unsplash.com/400x300/?lily" alt="Lírio">
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre Nós</h2>
+    <p>Somos apaixonados pela beleza e diversidade das flores. Nosso objetivo é compartilhar essa paixão através de fotos inspiradoras e conteúdos que celebram a natureza. As flores têm o poder de alegrar o coração, transmitir emoções e transformar ambientes.</p>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <form onsubmit="enviarMensagem(event)">
+      <input type="text" id="nome" placeholder="Seu nome" required>
+      <input type="email" id="email" placeholder="Seu e-mail" required>
+      <textarea id="mensagem" rows="5" placeholder="Sua mensagem" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+    <p>Ou fale diretamente pelo WhatsApp: <a href="https://wa.me/5599999999999" target="_blank">Clique aqui</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Flores Encantadas - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    function enviarMensagem(event) {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const email = document.getElementById('email').value;
+      const mensagem = document.getElementById('mensagem').value;
+      window.location.href = `mailto:contato@flores.com?subject=Mensagem de ${nome}&body=E-mail: ${email}%0D%0A%0D%0A${mensagem}`;
+    }
+  </script>
+
+</body>
+</html>
